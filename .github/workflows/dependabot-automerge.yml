@@ -1,0 +1,35 @@
+name: Dependabot auto-merge
+
+# pull_request_target runs from the base branch and never executes code from the PR.
+# This workflow only reads Dependabot metadata and enables auto-merge; the merge itself
+# waits for the required CI checks (backend-test, frontend-build) on master.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  automerge:
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Enable auto-merge for patch and minor updates of backend and frontend
+        # Majors and the mobile app are never auto-merged: they need a human review.
+        if: >-
+          (steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
+           steps.metadata.outputs.update-type == 'version-update:semver-minor') &&
+          (steps.metadata.outputs.directory == '/backend' ||
+           steps.metadata.outputs.directory == '/frontend')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --auto --squash "$PR_URL"
