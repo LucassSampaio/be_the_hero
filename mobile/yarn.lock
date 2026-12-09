@@ -2461,12 +2461,10 @@ expo-location@~8.0.0:
   dependencies:
     invariant "^2.2.4"
 
-expo-mail-composer@~8.0.0:
-  version "8.0.0"
-  resolved "https://registry.yarnpkg.com/expo-mail-composer/-/expo-mail-composer-8.0.0.tgz#6f7b57cc82fb4547ac0cdbe2bd3239d5eb1d5b6c"
-  integrity sha512-IB1CM/Jl8IoPce4ZDYpLAf0S89TSNwV8eytDxTR0lPV8/AC1Yf4bz+Y1fmQznWY9vJiSJ+sWSE0p3rDcdP1WkA==
-  dependencies:
-    query-string "^6.2.0"
+expo-mail-composer@~58.0.4:
+  version "58.0.4"
+  resolved "https://registry.yarnpkg.com/expo-mail-composer/-/expo-mail-composer-58.0.4.tgz#76f39dad327b77b93fbcfe1cce88e4aa47cd89dd"
+  integrity sha512-zR1CMazjlycBlXFM2qKxHtv0wF68a1p6q/vYhwf5zY6HvmGqCfiLODUki/GgRYnwTiGvdjUERRtrdkxp5LzIsg==
 
 expo-permissions@~8.0.0:
   version "8.0.0"
@@ -4219,7 +4217,7 @@ qs@^6.14.1, qs@^6.5.0:
     es-define-property "^1.0.1"
     side-channel "^1.1.1"
 
-query-string@^6.13.6, query-string@^6.2.0:
+query-string@^6.13.6:
   version "6.14.1"
   resolved "https://registry.yarnpkg.com/query-string/-/query-string-6.14.1.tgz#7ac2dca46da7f309449ba0f86b1fd28255b0c86a"
   integrity sha512-XDxAeVmpfu1/6IjyT/gXHOl+S0vQ9owggJ30hhWKdHAsNPOcasn5o9BW0eejZqL2e4vMjhAxoW3jVHcD6mbcYw==
